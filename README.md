@@ -10,7 +10,7 @@ Formato de exportação: Excel (.xlsx)
 
 1. 📌 Apresentação do Projeto
 
-O projeto Sistema de Controle e Otimização de Estoque — Loja Vitória Utilidades tem como finalidade desenvolver uma solução computacional para auxiliar no gerenciamento de estoque, na análise de vendas e na tomada de decisões relacionadas à reposição de mercadorias.
+O projeto Sistema de Controle e Otimização de Estoque Loja Vitória Utilidades tem como finalidade desenvolver uma solução computacional para auxiliar no gerenciamento de estoque, na análise de vendas e na tomada de decisões relacionadas à reposição de mercadorias.
 
 A proposta utiliza a linguagem Python para automatizar processos de análise, identificar produtos com maior demanda, detectar possíveis rupturas de estoque e apoiar decisões estratégicas de compras e logística.
 
@@ -47,7 +47,7 @@ Reduzir em 20% o capital financeiro parado em estoque.
 Alcançar os resultados no prazo de 6 semanas.
 Respeitar o orçamento estimado de até R$ 12.000,00.
 
-Observação: as metas representam os resultados esperados com a implantação da solução e deverão ser verificadas por meio de indicadores operacionais.
+Observação as metas representam os resultados esperados com a implantação da solução e deverão ser verificadas por meio de indicadores operacionais.
 
 3. ⚙️ Funcionalidades do Sistema
 
