@@ -1,10 +1,10 @@
 Sistema de Controle de Estoque — Loja Vitória Utilidades
 
-Autor: HELVIS RALEANDRO DA COSTA CASTRO | RA: 423104968
+Autor -  HELVIS RALEANDRO DA COSTA CASTRO | RA: 423104968
 
 Modalidade: Projeto Interdisciplinar (Execução Individual)
 
-Ambiente: Google Colab / Python
+Ambiente Google Colab  Python
 
 1. Contexto e Problema da Loja
 
@@ -73,7 +73,7 @@ Caso precise de alguma biblioteca extra, rode na primeira célula:
 
 (Se for rodar a versão com PuLP, instale pulp também; caso use scipy.optimize.milp, o scipy já vem disponível).
 
-Cole o código do projeto em uma célula de código e clique no botão Play (▶).
+Cole o código do projeto em uma célula de código e clique no botão Play.
 
 Confira os resultados impressos na tela, o gráfico gerado e o arquivo relatorio_estoque_loja_vitoria.xlsx na aba de arquivos à esquerda do Colab.
 
