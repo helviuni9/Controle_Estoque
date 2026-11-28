@@ -1,88 +1,91 @@
-Sistema de Controle de Estoque — Loja Vitória Utilidades
+📦 Sistema de Controle e Otimização de Estoque  Loja Vitória Utilidades
 
-Autor -  HELVIS RALEANDRO DA COSTA CASTRO | RA: 423104968
+Projeto Interdisciplinar Execução Individual
 
-Modalidade: Projeto Interdisciplinar (Execução Individual)
+Autor: HELVIS RALEANDRO DA COSTA CASTRO
+RA: 423104968
+Linguagem: Python
+Ambiente de desenvolvimento: Google Colab
+Formato de exportação: Excel (.xlsx)
 
-Ambiente Google Colab  Python
+1. 📌 Apresentação do Projeto
 
-1. Contexto e Problema da Loja
+O projeto Sistema de Controle e Otimização de Estoque — Loja Vitória Utilidades tem como finalidade desenvolver uma solução computacional para auxiliar no gerenciamento de estoque, na análise de vendas e na tomada de decisões relacionadas à reposição de mercadorias.
 
-A Loja Vitória Utilidades atua no varejo de utilidades domésticas, com cerca de 2.500 produtos cadastrados e 12 funcionários. Atualmente, o controle de estoque é feito com inventário apenas uma vez por ano e a reposição das prateleiras acontece "no olho", sem acompanhamento sistemático.
+A proposta utiliza a linguagem Python para automatizar processos de análise, identificar produtos com maior demanda, detectar possíveis rupturas de estoque e apoiar decisões estratégicas de compras e logística.
 
-Esse modelo gera dois problemas principais no dia a dia:
+O sistema foi desenvolvido para execução no Google Colab, utilizando uma base de dados simulada com 50 produtos, representando parte do catálogo comercial da loja.
 
-Falta de mercadoria (ruptura): itens que saem bastante acabam sem aviso prévio, fazendo a loja perder vendas.
+2. 🏪 Contextualização e Identificação do Problema
 
-Dinheiro parado: produtos com baixa saída ocupam espaço no depósito e prendem capital de giro sem necessidade.
+A Loja Vitória Utilidades atua no segmento de varejo de utilidades domésticas, possuindo aproximadamente:
 
-Meta principal do projeto: reduzir a falta de produtos em 60% e o capital parado em estoque em 20% no prazo de 6 semanas, com orçamento total estimado dentro do teto de R$ 12.000,00.
+2.500 produtos cadastrados;
+12 funcionários;
+Controle de estoque realizado por inventário anual;
+Reposição de mercadorias baseada principalmente na observação visual das prateleiras.
 
-2. O Que o Código Faz Passo a Passo
+Esse modelo de gerenciamento apresenta limitações que prejudicam a eficiência operacional e financeira da empresa.
 
-O código em Python foi montado para rodar de forma simples e direta no Google Colab, simulando um catálogo de 50 produtos da loja e aplicando as etapas de análise e decisão:
+Principais problemas identificados
 
-Geração da Base Simulada: cria uma tabela com código do produto (sku), estoque_atual, estoque_minimo, vendas_12m, custo_unitario e dias_parado, incluindo linhas duplicadas e valores vazios de propósito para testar a limpeza.
+1. Ruptura de estoque
 
-Limpeza de Dados (ETL):
+A ausência de acompanhamento sistemático dificulta a identificação de produtos com baixo estoque, ocasionando falta de mercadorias, perda de vendas e insatisfação dos clientes.
 
-Remove linhas repetidas com drop_duplicates().
+2. Excesso de estoque e capital parado
 
-Preenche valores vazios de estoque com 0 usando fillna(0), evitando erros nas contas seguintes.
+Produtos com baixa movimentação permanecem armazenados por longos períodos, ocupando espaço físico e comprometendo recursos financeiros que poderiam ser utilizados em mercadorias de maior demanda.
 
-Indicadores (KPIs) e Estatística Básica:
+Objetivo geral
 
-Calcula o valor total parado em estoque (estoque_atual * custo_unitario).
+Desenvolver um sistema de controle de estoque utilizando Python e técnicas de análise de dados e pesquisa operacional, proporcionando maior eficiência no gerenciamento de mercadorias e apoiando decisões de reposição, compras e logística.
 
-Mostra média, mediana e desvio padrão das vendas nos últimos 12 meses para entender como o giro varia entre os produtos.
+Metas do projeto
+Reduzir em 60% as ocorrências de ruptura de estoque.
+Reduzir em 20% o capital financeiro parado em estoque.
+Alcançar os resultados no prazo de 6 semanas.
+Respeitar o orçamento estimado de até R$ 12.000,00.
 
-Calcula a correlação entre vendas e estoque atual para verificar se a loja está guardando mais itens justamente onde vende mais.
+Observação: as metas representam os resultados esperados com a implantação da solução e deverão ser verificadas por meio de indicadores operacionais.
 
-Curva ABC:
+3. ⚙️ Funcionalidades do Sistema
 
-Ordena os itens do que mais vende para o que menos vende e calcula o percentual acumulado de vendas.
+O sistema foi desenvolvido em Python e contempla diferentes etapas de processamento e análise de dados.
 
-Classifica em Classe A (até 80% das vendas acumuladas — foco principal), Classe B (de 80% a 95%) e Classe C (restante de 95% a 100%).
+3.1. Geração da Base de Dados Simulada
 
-Semáforo de Reposição:
+Inicialmente, o programa cria uma base de dados com 50 produtos, contendo as seguintes informações:
 
-VERMELHO: estoque_atual <= estoque_minimo (repor com urgência).
+Campo	Descrição
+sku	Código de identificação do produto
+estoque_atual	Quantidade disponível em estoque
+estoque_minimo	Quantidade mínima recomendada
+vendas_12m	Total de vendas nos últimos 12 meses
+custo_unitario	Custo de aquisição de cada unidade
+dias_parado	Quantidade de dias sem movimentação
 
-AMARELO: estoque_atual <= estoque_minimo * 1.20 (atenção, chegando perto do limite).
+A base também contém registros duplicados e valores ausentes intencionalmente, permitindo testar os procedimentos de tratamento e validação dos dados.
 
-VERDE: acima de 20% do estoque mínimo (situação tranquila).
+3.2. Limpeza e Tratamento dos Dados (ETL)
 
-Gráfico Comparativo: gera um gráfico de barras dos 15 produtos com maior volume de vendas, pintado conforme a cor do semáforo e com uma linha tracejada marcando o estoque_minimo de cada item.
+Para garantir maior confiabilidade nas análises, o sistema realiza procedimentos de limpeza utilizando a biblioteca Pandas.
 
-Pesquisa Operacional (Otimização):
+Principais operações:
 
-Compra de Kits (Maximização de Lucro): define quantos Kits Cozinha e Kits Organização comprar respeitando o espaço do depósito e o orçamento disponível para gerar o maior lucro possível.
+Identificação e remoção de registros duplicados por meio de drop_duplicates().
+Tratamento de valores ausentes com fillna(0) nos campos definidos.
+Organização e preparação da base para os cálculos estatísticos.
+Padronização dos dados utilizados nas análises.
 
-Frete entre Fornecedores (Minimização de Custos): define quantas caixas enviar de cada fornecedor para a loja e para o galpão gastando o mínimo com frete.
+Essa etapa reduz inconsistências e evita que informações incompletas comprometam os resultados.
 
-Exportação: salva a tabela final tratada e classificada no arquivo relatorio_estoque_loja_vitoria.xlsx.
+3.3. Indicadores de Desempenho (KPIs)
 
-3. Como Rodar no Google Colab
+O sistema calcula indicadores importantes para avaliar a situação do estoque.
 
-Acesse o Google Colab (colab.research.google.com) e clique em Novo notebook.
+Valor financeiro armazenado:
 
-Caso precise de alguma biblioteca extra, rode na primeira célula:
+Calcula o valor total investido nos produtos disponíveis:
 
-!pip install pandas numpy matplotlib scipy openpyxl
-
-
-(Se for rodar a versão com PuLP, instale pulp também; caso use scipy.optimize.milp, o scipy já vem disponível).
-
-Cole o código do projeto em uma célula de código e clique no botão Play.
-
-Confira os resultados impressos na tela, o gráfico gerado e o arquivo relatorio_estoque_loja_vitoria.xlsx na aba de arquivos à esquerda do Colab.
-
-4. Resumo das 4 Disciplinas no Projeto
-
-Gestão de Projetos: definição do problema, objetivo SMART, divisão das entregas (EAP), lista de funcionalidades (User Stories), cronograma, orçamento com margem de segurança e plano de riscos.
-
-Análise de Dados (Python): limpeza da tabela, cálculo dos indicadores, estatística básica, Curva ABC, semáforo de estoque, gráfico e exportação para Excel.
-
-Segurança da Informação: identificação dos principais riscos do sistema (como falhas de login e permissões), regras de acesso/senhas e cuidados com dados de clientes e funcionários conforme a LGPD.
-
-Pesquisa Operacional: modelagem matemática simples para apoiar decisões de compra (maior lucro) e logística/frete (menor custo), incluindo testes de cenários (What-If) caso ocorram imprevistos.
+`Valor em estoque = estoque_atual × custo_unitario
